@@ -1,0 +1,28 @@
+﻿TS001,Registration,Verify registration with valid mandatory details,Positive,High
+TS002,Registration,Verify validation for already registered email/mobile,Negative,High
+TS003,Registration,Verify mandatory field validation,Negative,Medium
+TS004,Login,Verify login with valid credentials,Positive,High
+TS005,Login,Verify login with invalid password,Negative,High
+TS006,Login,Verify account lock/rate-limit behavior after repeated failures,Security-oriented,High
+TS007,KYC,Verify transfer eligibility when KYC is pending,Negative,High
+TS008,KYC,Verify transfer eligibility after KYC approval,Positive,High
+TS009,Account,Verify available balance is displayed accurately,Positive,High
+TS010,Account,Verify sensitive account number is masked,Security-oriented,Medium
+TS011,Beneficiary,Verify adding a valid beneficiary,Positive,High
+TS012,Beneficiary,Verify rejection of invalid account/IFSC format,Negative,High
+TS013,Beneficiary,Verify duplicate beneficiary handling,Negative,Medium
+TS014,Fund Transfer,Verify transfer with valid beneficiary and sufficient balance,Positive,Critical
+TS015,Fund Transfer,Verify transfer amount greater than available balance is rejected,Negative,Critical
+TS016,Fund Transfer,Verify zero and negative amounts are rejected,Boundary/Negative,High
+TS017,Fund Transfer,Verify amount at configured daily limit,Boundary,High
+TS018,Fund Transfer,Verify amount above configured daily limit is rejected,Boundary/Negative,High
+TS019,Fund Transfer,Verify repeated submit does not create duplicate debit,Integration/Risk,Critical
+TS020,Fund Transfer,Verify failed transfer does not debit account,Negative,Critical
+TS021,Transaction History,Verify successful transfer appears with correct details,Positive,High
+TS022,Transaction History,Verify transaction filters and date range,Positive,Medium
+TS023,Bill Payment,Verify bill payment with valid details,Positive,High
+TS024,Bill Payment,Verify invalid/expired bill reference handling,Negative,Medium
+TS025,Session,Verify protected page access after logout is denied,Security-oriented,High
+TS026,Session,Verify session expiry redirects user to login,Security-oriented,High
+TS027,Integration,"Verify sender debit, receiver credit (if available), and transaction record consistency",End-to-end,Critical
+TS028,Notifications,Verify payment confirmation contains correct reference and amount,Positive,Medium

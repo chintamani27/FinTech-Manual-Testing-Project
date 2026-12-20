@@ -1,0 +1,17 @@
+﻿Data_ID,Module,Scenario,Sample_Value,Expected_Handling,Notes
+TD001,Registration,Valid name,Aarav Patil,Accept if other fields are valid,Fictional test identity
+TD002,Registration,Invalid email,aarav.example.com,Reject with email validation,Fictional
+TD003,Registration,Duplicate email,existing.user@example.test,Prevent duplicate registration,Use only in isolated test data
+TD004,Login,Valid user,qa_customer_01,Authenticate with matching password,Placeholder username; no real password stored
+TD005,Login,Invalid password,incorrect-password,Deny authentication,Do not use real credentials
+TD006,KYC,Pending status,PENDING,Block transfer if required by business rule,
+TD007,KYC,Approved status,APPROVED,Allow eligible workflows,
+TD008,Beneficiary,Valid IFSC-like format,ABCD0123456,Accept only if matching application validation rules,Illustrative format only
+TD009,Beneficiary,Invalid routing code,12-INVALID,Reject,
+TD010,Fund Transfer,Zero amount,0.00,Reject,Currency precision/rules must be confirmed
+TD011,Fund Transfer,Negative amount,-1.00,Reject,
+TD012,Fund Transfer,Insufficient balance,Balance + 0.01,Reject without debit,
+TD013,Fund Transfer,At daily limit,Configured remaining limit,Apply documented inclusive limit rule,Confirm limit from requirements
+TD014,Fund Transfer,Above daily limit,Configured remaining limit + 0.01,Reject,
+TD015,Transaction History,Date range,2026-01-01 to 2026-01-31,Show records in selected range,Illustrative dates
+TD016,Bill Payment,Invalid bill reference,INVALID-REF-000,Reject or show biller validation,

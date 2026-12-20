@@ -1,0 +1,28 @@
+﻿TC001,TS001,Registration,Verify registration with valid details,"Enter valid name, unique email/mobile and compliant password; submit",User account is created and confirmation is displayed,High,Positive,Not Run
+TC002,TS002,Registration,Verify duplicate email registration,Register using an email already associated with an account,Duplicate registration is prevented with a clear message,High,Negative,Not Run
+TC003,TS003,Registration,Verify required field validation,Leave each mandatory field blank and submit,Inline validation is displayed; account is not created,Medium,Negative,Not Run
+TC004,TS004,Login,Verify login with valid credentials,Enter registered username and correct password; submit,User is authenticated and redirected to dashboard,High,Positive,Not Run
+TC005,TS005,Login,Verify login with invalid password,Enter registered username and incorrect password,Login is denied; helpful generic error is displayed,High,Negative,Not Run
+TC006,TS006,Login,Verify repeated failed login behavior,Submit invalid password repeatedly according to configured policy,Configured rate limit/lockout is applied; no account data is exposed,High,Security,Not Run
+TC007,KYC,Verify pending KYC transfer restriction,Sign in with a user whose KYC status is Pending; attempt transfer,Transfer is blocked and KYC status/action is explained,High,Negative,Not Run
+TC008,KYC,Verify approved KYC transfer eligibility,Sign in with an Approved KYC user and open transfer screen,Transfer option is available subject to other rules,High,Positive,Not Run
+TC009,Account,Verify account balance display,Sign in and open account summary; compare with approved test ledger/reference,Displayed available balance matches the reference value,High,Positive,Not Run
+TC010,Account,Verify account number masking,Open account summary and inspect account identifier,Only permitted digits are visible; sensitive digits are masked,Medium,Security,Not Run
+TC011,Beneficiary,Add a valid beneficiary,"Enter beneficiary name, valid account number and valid routing/IFSC value; save",Beneficiary is saved and appears in beneficiary list,High,Positive,Not Run
+TC012,Beneficiary,Reject invalid routing/IFSC value,Enter malformed routing/IFSC value and save,Validation is shown; invalid beneficiary is not saved,High,Negative,Not Run
+TC013,Beneficiary,Handle duplicate beneficiary,Add the same beneficiary details twice,Duplicate is prevented or clearly handled according to requirement,Medium,Negative,Not Run
+TC014,Fund Transfer,Transfer valid amount with sufficient balance,Select active beneficiary; enter valid amount within limits; confirm once,Transfer succeeds; sender balance decreases by amount plus applicable fee; reference is generated,Critical,Positive,Not Run
+TC015,Fund Transfer,Reject transfer above available balance,Enter amount greater than available balance and confirm,Transfer is rejected; balance remains unchanged,Critical,Negative,Not Run
+TC016,Fund Transfer,Reject zero and negative transfer amounts,Try amount 0 and a negative amount,Validation prevents submission; no debit occurs,High,Boundary/Negative,Not Run
+TC017,Fund Transfer,Verify transfer at daily limit,Transfer exactly the configured remaining daily limit,System accepts or rejects according to documented inclusive limit rule,High,Boundary,Not Run
+TC018,Fund Transfer,Reject transfer above daily limit,Transfer one smallest currency unit above configured remaining daily limit,System rejects transfer and balance remains unchanged,High,Boundary/Negative,Not Run
+TC019,Fund Transfer,Prevent duplicate transfer on repeated submission,Submit a transfer and quickly repeat click/retry with the same request where test setup permits,Only one debit and one transaction are created for the same request,Critical,Integration/Risk,Not Run
+TC020,Fund Transfer,Verify failed transfer does not debit balance,Trigger a controlled failure in sandbox or use a rejected transaction case,Transfer status is Failed/Rejected and sender balance is unchanged,Critical,Negative,Not Run
+TC021,Transaction History,Verify successful transfer transaction details,Complete a successful transfer; open transaction history,"Correct amount, date/time, beneficiary, reference, type and status are displayed",High,Positive,Not Run
+TC022,Transaction History,Verify date filter,Select a valid start/end date range in transaction history,Only transactions within selected range are displayed,Medium,Positive,Not Run
+TC023,Bill Payment,Pay a valid bill,Select biller; enter valid customer reference and amount; confirm,Payment is accepted; receipt/reference is generated and history is updated,High,Positive,Not Run
+TC024,Bill Payment,Reject invalid bill reference,Enter an invalid or expired customer reference and submit,Payment is not processed; clear validation/error is displayed,Medium,Negative,Not Run
+TC025,Session,Access protected page after logout,Log out; use browser Back or reopen a protected URL,User is redirected to login or access is denied; private data is not shown,High,Security,Not Run
+TC026,Session,Verify session timeout,Remain inactive for configured timeout; then request a protected page,Session expires and user must authenticate again,High,Security,Not Run
+TC027,Integration,Verify transaction consistency across account and history,Complete a successful transfer; compare balance change and transaction entry with test ledger,Debit and transaction record agree; receiver credit agrees if receiver side is in scope,Critical,End-to-end,Not Run
+TC028,Notifications,Verify transfer confirmation details,Complete a transfer and inspect in-app/email/SMS sandbox notification,"Notification contains correct amount, masked beneficiary details and transaction reference",Medium,Positive,Not Run

@@ -1,0 +1,14 @@
+﻿Requirement_ID,Requirement,Test_Case_IDs,Coverage
+REQ001,User can register with valid unique details,"TC001, TC002, TC003",Covered
+REQ002,User can authenticate securely,"TC004, TC005, TC006",Covered
+REQ003,KYC status controls eligibility for transfers,"TC007, TC008",Covered
+REQ004,Account balance is accurate and sensitive details are masked,"TC009, TC010",Covered
+REQ005,User can add and manage beneficiaries,"TC011, TC012, TC013",Covered
+REQ006,"Fund transfer validates amount, balance and limits","TC014, TC015, TC016, TC017, TC018",Covered
+REQ007,Transfer submission prevents duplicate processing,TC019,Covered
+REQ008,Failed transfer does not permanently debit account,TC020,Covered
+REQ009,Transaction history reflects accurate transaction details,"TC021, TC022",Covered
+REQ010,User can pay bills with valid details,"TC023, TC024",Covered
+REQ011,Logged-out/expired sessions cannot access protected pages,"TC025, TC026",Covered
+REQ012,Account and transaction records remain consistent,TC027,Covered
+REQ013,Payment notification contains correct information,TC028,Covered
